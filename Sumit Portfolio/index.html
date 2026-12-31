@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sumit Pramanik — Video Editor · Kolkata, India</title>
+  <meta name="description" content="Sumit Pramanik is a freelance video editor in Kolkata with 2.5+ years in Adobe Premiere Pro, After Effects and Photoshop — Reels, YouTube, real estate videos, motion graphics and cinematic colour grading." />
+  <meta name="theme-color" content="#0B0720" />
+  <meta property="og:title" content="Sumit Pramanik — Video Editor" />
+  <meta property="og:description" content="Reels, YouTube, real estate videos, motion graphics and cinematic colour grading." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <!-- Warm up the video host so the player opens faster -->
+  <link rel="preconnect" href="https://drive.google.com" />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="assets/img/sumit-portrait-cutout.webp" fetchpriority="high" />
+  <link rel="stylesheet" href="css/styles.css?v=23" />
+  <!-- Marks the page as JS-enabled so animations only apply when JS runs.
+       The opening intro plays once per browser session (skipped for reduced-motion users).
+       Failsafe: if js/main.js doesn't load, the classes are removed so all content stays visible. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      // Bring back the visitor's chosen colour theme before anything is drawn
+      try { var t = localStorage.getItem('sp-theme'); if (t === 'custom') { var c = JSON.parse(localStorage.getItem('sp-custom')).vars; for (var k in c) d.style.setProperty(k, c[k]); } if (/^(blue|green|red|gold|light|custom)$/.test(t)) d.setAttribute('data-theme', t); } catch (e) {}
+      try {
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!calm && !sessionStorage.getItem('sp-intro-seen')) {
+          d.classList.add('intro-on');
+          sessionStorage.setItem('sp-intro-seen', '1');
+        }
+      } catch (e) {}
+      setTimeout(function () { if (!window.__portfolioReady) d.classList.remove('js', 'intro-on'); }, 1500);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Opening intro (pure CSS animation, removes itself; click to skip) -->
+  <div class="intro" aria-hidden="true">
+    <span class="intro__panel intro__panel--top"></span>
+    <span class="intro__panel intro__panel--bottom"></span>
+    <div class="intro__center">
+      <span class="intro__logo">SP</span>
+      <span class="intro__bar"><i></i></span>
+      <span class="intro__label">Rendering portfolio…</span>
+    </div>
+  </div>
+
+  <!-- Custom cursor (desktop only, enabled by JS) -->
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__ring"><span class="cursor__label">Play</span></span>
+    <span class="cursor__dot"></span>
+  </div>
+
+  <!-- Tool icons (reused with <svg><use href="#i-pr"/></svg>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-pr" viewBox="0 0 240 234">
+      <rect x="4" y="4" width="232" height="226" rx="42" fill="#00005B" stroke="#9999FF" stroke-width="8"/>
+      <text x="120" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="118" font-weight="700" fill="#9999FF">Pr</text>
+    </symbol>
+    <symbol id="i-ae" viewBox="0 0 240 234">
+      <rect x="4" y="4" width="232" height="226" rx="42" fill="#00005B" stroke="#D291FF" stroke-width="8"/>
+      <text x="120" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="118" font-weight="700" fill="#D291FF">Ae</text>
+    </symbol>
+    <symbol id="i-ps" viewBox="0 0 240 234">
+      <rect x="4" y="4" width="232" height="226" rx="42" fill="#001E36" stroke="#31A8FF" stroke-width="8"/>
+      <text x="120" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="118" font-weight="700" fill="#31A8FF">Ps</text>
+    </symbol>
+  </svg>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div>
+
+  <!-- Ambient glows (decorative, move subtly with scroll) -->
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__orb ambient__orb--1" data-speed="0.12"></span>
+    <span class="ambient__orb ambient__orb--2" data-speed="-0.08"></span>
+    <span class="ambient__orb ambient__orb--3" data-speed="0.05"></span>
+  </div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="top">
+    <div class="nav__inner container">
+      <a href="#home" class="nav__brand" aria-label="Sumit Pramanik — home">
+        <span class="nav__logo" aria-hidden="true">SP</span>
+        <span class="nav__name">Sumit Pramanik</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Toggle menu</span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+      <nav class="nav__links" id="nav-links" aria-label="Primary">
+        <a href="#home" class="nav__link">Home</a>
+        <a href="#about" class="nav__link">About</a>
+        <a href="#work" class="nav__link">Work</a>
+        <a href="#packages" class="nav__link">Packages</a>
+        <a href="#contact" class="nav__link nav__link--cta">Hire me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero section" id="home" data-section>
+      <!-- Colour themes (colours are set in css/styles.css, "Colour themes") -->
+      <div class="themes" role="group" aria-label="Colour theme">
+        <button type="button" class="themes__btn" data-set-theme="purple" aria-pressed="false" aria-label="Purple theme" title="Purple" style="--sw-a:#8b4ae3;--sw-b:#3b1a6e"></button>
+        <button type="button" class="themes__btn" data-set-theme="blue" aria-pressed="false" aria-label="Blue theme" title="Blue" style="--sw-a:#19c3f0;--sw-b:#0a56c4"></button>
+        <button type="button" class="themes__btn" data-set-theme="green" aria-pressed="false" aria-label="Green theme" title="Green" style="--sw-a:#3fe89b;--sw-b:#067042"></button>
+        <button type="button" class="themes__btn" data-set-theme="red" aria-pressed="false" aria-label="Red theme" title="Red" style="--sw-a:#ff4a70;--sw-b:#a80a2c"></button>
+        <button type="button" class="themes__btn" data-set-theme="gold" aria-pressed="false" aria-label="Gold theme" title="Gold" style="--sw-a:#f0bd86;--sw-b:#9a5a2a"></button>
+        <button type="button" class="themes__btn" data-set-theme="light" aria-pressed="false" aria-label="Light theme" title="Light" style="--sw-a:#ffffff;--sw-b:#eaa0f8"></button>
+        <button type="button" class="themes__btn themes__btn--custom" data-set-theme="custom" aria-pressed="false" aria-expanded="false" aria-controls="theme-picker" aria-label="Custom theme: choose your own colour" title="Custom colour"></button>
+        <div class="picker" id="theme-picker" role="group" aria-label="Choose your own colour" hidden>
+          <label class="picker__row" for="pick-hue"><span>Colour</span><input class="picker__range picker__range--hue" id="pick-hue" type="range" min="0" max="359" step="1" /></label>
+          <label class="picker__row" for="pick-sat"><span>Intensity</span><input class="picker__range picker__range--sat" id="pick-sat" type="range" min="0" max="100" step="1" /></label>
+          <label class="picker__row picker__row--hex" for="pick-hex"><span>Colour code</span><input class="picker__hex" id="pick-hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" /></label>
+        </div>
+      </div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__kicker reveal"><span class="dot" aria-hidden="true"></span>Independent video editor</p>
+          <h1 class="hero__title reveal"><span class="line"><span>SUMIT</span></span><span class="line"><span class="text-gradient">PRAMANIK</span></span></h1>
+          <p class="hero__intro reveal">
+            Hi, I’m Sumit! Over the past 2.5+ years, I’ve been helping brands and creators grow through high-impact video storytelling. Specialising in Adobe Premiere Pro, After Effects and Photoshop, I edit everything from fast-paced Reels and YouTube videos to sleek real estate showcases and custom motion graphics. Got a vision? Let’s turn it into content your audience can’t ignore.
+          </p>
+          <div class="hero__actions reveal">
+            <a href="https://drive.google.com/file/d/1YmYGXCyIjlyTCzqzM6mttemnBpRtpJBt/view" target="_blank" rel="noopener" class="btn btn--primary" data-play data-embed="https://drive.google.com/file/d/1YmYGXCyIjlyTCzqzM6mttemnBpRtpJBt/preview" data-title="Showreel — Teaser">▶ Watch showreel</a>
+            <a href="#work" class="btn btn--ghost">View my work</a>
+            <a href="#contact" class="btn btn--ghost">Start a project</a>
+          </div>
+          <p class="hero__meta reveal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            Based in India · Working worldwide
+          </p>
+        </div>
+
+        <!-- Portrait -->
+        <div class="hero__visual reveal">
+          <figure class="portrait">
+            <span class="portrait__halo" aria-hidden="true"></span>
+            <!-- Giant outlined word behind the head (poster style) -->
+            <span class="hero__bgword" aria-hidden="true">EDITOR</span>
+            <span class="portrait__horizon" aria-hidden="true"></span>
+            <img class="portrait__img" src="assets/img/sumit-portrait-cutout.webp" alt="Portrait of Sumit Pramanik" width="941" height="1671" fetchpriority="high" decoding="async" />
+            <span class="portrait__chip portrait__chip--pr" aria-hidden="true"><svg class="tool-icon"><use href="#i-pr"/></svg>Premiere Pro</span>
+            <span class="portrait__chip portrait__chip--ae" aria-hidden="true"><svg class="tool-icon"><use href="#i-ae"/></svg>After Effects</span>
+            <span class="portrait__chip portrait__chip--ps" aria-hidden="true"><svg class="tool-icon"><use href="#i-ps"/></svg>Photoshop</span>
+            <span class="portrait__chip portrait__chip--rec" aria-hidden="true"><i></i>REC · 2.5+ yrs</span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT / SPECIALTIES / CLIENTS ============ -->
+    <section class="section" id="about" data-section>
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Specialties &amp; Experience</p>
+          <h2 class="section__title">Raw footage in.<br /><span class="text-gradient">Scroll-stopping stories out.</span></h2>
+        </header>
+
+        <div class="about__grid">
+          <div class="panel reveal">
+            <h3 class="panel__title">Experience</h3>
+            <dl class="facts">
+              <div class="facts__row"><dt>Mode</dt><dd><span class="pill">Freelance</span></dd></div>
+              <div class="facts__row"><dt>Experience</dt><dd>2.5+ years</dd></div>
+              <div class="facts__row"><dt>Based in</dt><dd>Kolkata, West Bengal, India</dd></div>
+              <div class="facts__row"><dt>Tools</dt><dd><ul class="tool-list tool-list--sm" role="list"><li class="tool-list__item"><svg class="tool-icon" aria-hidden="true"><use href="#i-pr"/></svg>Premiere Pro</li><li class="tool-list__item"><svg class="tool-icon" aria-hidden="true"><use href="#i-ae"/></svg>After Effects</li><li class="tool-list__item"><svg class="tool-icon" aria-hidden="true"><use href="#i-ps"/></svg>Photoshop</li></ul></dd></div>
+            </dl>
+          </div>
+
+          <ul class="stats stats--about" role="list">
+            <li class="stat reveal">
+              <span class="stat__value"><span data-count="2.5" data-decimals="1">2.5</span>+</span>
+              <span class="stat__label">Years editing</span>
+            </li>
+            <li class="stat reveal">
+              <span class="stat__value"><span data-count="8">8</span></span>
+              <span class="stat__label">Editing specialties</span>
+            </li>
+            <li class="stat reveal">
+              <span class="stat__value"><span data-count="50">50</span>+</span>
+              <span class="stat__label">Happy clients</span>
+            </li>
+            <li class="stat reveal">
+              <span class="stat__value"><span data-count="3">3</span></span>
+              <span class="stat__label">Core Adobe tools</span>
+            </li>
+          </ul>
+        </div>
+
+        <h3 class="sub-title reveal">Editing specialties</h3>
+        <ul class="spec-pills" role="list" aria-label="Editing specialties">
+          <li class="spec-pill reveal">High-Retention Reels &amp; Shorts</li>
+          <li class="spec-pill reveal">Long-Form YouTube Storytelling</li>
+          <li class="spec-pill reveal">2D Motion Graphics &amp; VFX</li>
+          <li class="spec-pill reveal">Typography &amp; Captions</li>
+          <li class="spec-pill reveal">Cinematic Colour Grading</li>
+          <li class="spec-pill reveal">Sound Design &amp; Audio Mixing</li>
+          <li class="spec-pill reveal">Commercial &amp; Brand Ads</li>
+          <li class="spec-pill reveal">Real Estate Walkthroughs</li>
+        </ul>
+
+        <!-- Clients: counter headline + one moving strip of client cards.
+             Add a client by copying one <li> in the first list (the strip copies are generated by JS). -->
+        <div class="clients-head reveal">
+          <span class="clients-head__num"><span data-count="50">50</span>+</span>
+          <div>
+            <h3 class="clients-head__title">Trusted by creators, brands &amp; channels</h3>
+            <p class="clients-head__lead">From solo YouTubers to growing brands — and counting.</p>
+          </div>
+        </div>
+        <div class="marquee-group marquee-group--clients reveal">
+          <div class="marquee marquee--slow" data-marquee>
+            <ul class="marquee__track" role="list" aria-label="Clients and channels">
+              <li>
+                <a class="card client" href="https://www.youtube.com/@MattLowe17" target="_blank" rel="noopener noreferrer">
+                  <span class="client__type">YouTube channel</span>
+                  <span class="client__name">@MattLowe17</span>
+                  <span class="client__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="card client" href="https://www.youtube.com/@matt_etive" target="_blank" rel="noopener noreferrer">
+                  <span class="client__type">YouTube channel</span>
+                  <span class="client__name">@matt_etive</span>
+                  <span class="client__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="card client" href="https://www.youtube.com/@thefounderstimesmedia" target="_blank" rel="noopener noreferrer">
+                  <span class="client__type">YouTube channel</span>
+                  <span class="client__name">@thefounderstimesmedia</span>
+                  <span class="client__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="card client" href="http://www.kalaari.com" target="_blank" rel="noopener noreferrer">
+                  <span class="client__type">Website</span>
+                  <span class="client__name">kalaari.com</span>
+                  <span class="client__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="card client" href="https://www.youtube.com/@joetaylor4558" target="_blank" rel="noopener noreferrer">
+                  <span class="client__type">YouTube channel</span>
+                  <span class="client__name">@joetaylor4558</span>
+                  <span class="client__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK SHOWCASE ============
+         HOW TO ADD A VIDEO:
+         1. Put the video link in the card's href AND data-embed attribute.
+            Supported: Google Drive (https://drive.google.com/file/d/FILE_ID/preview — the file must be
+            shared as "Anyone with the link"), Vimeo (https://vimeo.com/123456789), YouTube
+            (https://youtu.be/ID), or a local file (assets/videos/clip.mp4).
+         2. Thumbnail: Drive videos use https://drive.google.com/thumbnail?id=FILE_ID&sz=w800;
+            data-fallback is shown if that image can't load. Or use your own image in assets/thumbs/.
+         3. Categories (data-category, space-separated): reels youtube realestate
+         Cards with an empty data-embed show a "Video coming soon" message in the player. -->
+    <section class="section" id="work" data-section>
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">Video Work</p>
+          <h2 class="section__title">Selected edits</h2>
+          <p class="section__lead">Filter by category and click any card to preview it in the player.</p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Filter work by category">
+          <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="reels" aria-pressed="false">Reels</button>
+          <button type="button" class="filter" data-filter="youtube" aria-pressed="false">YouTube</button>
+          <button type="button" class="filter" data-filter="realestate" aria-pressed="false">Real Estate</button>
+        </div>
+
+        <ul class="work-grid" role="list">
+          <li class="work-item reveal" data-category="reels">
+            <a class="work-card" href="https://drive.google.com/file/d/1YmYGXCyIjlyTCzqzM6mttemnBpRtpJBt/view" target="_blank" rel="noopener" data-embed="https://drive.google.com/file/d/1YmYGXCyIjlyTCzqzM6mttemnBpRtpJBt/preview" data-title="Showreel — Teaser">
+              <span class="work-card__media"><img src="assets/thumbs/founders-times.webp" data-fallback="assets/thumbs/motion.svg" alt="" loading="lazy" referrerpolicy="no-referrer" width="640" height="360" /><span class="work-card__play" aria-hidden="true"></span></span>
+              <span class="work-card__body"><span class="pill pill--sm">Showreel</span><span class="work-card__title">Showreel — Teaser</span><span class="work-card__meta">Intro · Highlights of my work</span></span>
+            </a>
+          </li>
+          <li class="work-item reveal" data-category="reels">
+            <a class="work-card" href="https://drive.google.com/file/d/1xfdP8BAt8O47ju03OraVEXUFP7tPVEhA/view" target="_blank" rel="noopener" data-embed="https://drive.google.com/file/d/1xfdP8BAt8O47ju03OraVEXUFP7tPVEhA/preview" data-title="Do Indian Students…?">
+              <span class="work-card__media"><img src="assets/thumbs/indian-students-wide.webp" data-fallback="assets/thumbs/reels.svg" alt="" loading="lazy" referrerpolicy="no-referrer" width="640" height="360" /><span class="work-card__play" aria-hidden="true"></span></span>
+              <span class="work-card__body"><span class="pill pill--sm">Reels</span><span class="work-card__title">Do Indian Students…?</span><span class="work-card__meta">Talking-head reel · Captions</span></span>
+            </a>
+          </li>
+          <li class="work-item reveal" data-category="reels">
+            <a class="work-card" href="https://drive.google.com/file/d/1HIZAfxi9E2NFBwukJiBLhTDmN3cAxKTq/view" target="_blank" rel="noopener" data-embed="https://drive.google.com/file/d/1HIZAfxi9E2NFBwukJiBLhTDmN3cAxKTq/preview" data-title="Can&#x27;t Change the Protocol">
+              <span class="work-card__media"><img src="assets/thumbs/starkware.webp" data-fallback="assets/thumbs/reels.svg" alt="" loading="lazy" referrerpolicy="no-referrer" width="640" height="360" /><span class="work-card__play" aria-hidden="true"></span></span>
+              <span class="work-card__body"><span class="pill pill--sm">Reels</span><span class="work-card__title">Can't Change the Protocol</span><span class="work-card__meta">Hook-driven cut · Captions</span></span>
+            </a>
+          </li>
+          <li class="work-item reveal" data-category="reels">
+            <a class="work-card" href="https://drive.google.com/file/d/1vZAn-DTprJdX6_oqXaON2-_B4jxDpaeo/view" target="_blank" rel="noopener" data-embed="https://drive.google.com/file/d/1vZAn-DTprJdX6_oqXaON2-_B4jxDpaeo/preview" data-title="Bullwaves Prime">
+              <span class="work-card__media"><img src="assets/thumbs/bullwaves.webp" data-fallback="assets/thumbs/reels.svg" alt="" loading="lazy" referrerpolicy="no-referrer" width="640" height="360" /><span class="work-card__play" aria-hidden="true"></span></span>
+              <span class="work-card__body"><span class="pill pill--sm">Reels</span><span class="work-card__title">Bullwaves Prime</span><span class="work-card__meta">Promo · Brand reel</span></span>
+            </a>
+          </li>
+          <li class="work-item reveal" data-category="reels">
+            <a class="work-card" href="https://drive.google.com/file/d/1ydySz7NY6al53ch3eLiW3MUMypd0MP4Q/view" target="_blank" rel="noopener" data-embed="https://drive.google.com/file/d/1ydySz7NY6al53ch3eLiW3MUMypd0MP4Q/preview" data-title="Short-Form Edit">
+              <span class="work-card__media"><img src="assets/thumbs/fund-d2c-brand.webp" data-fallback="assets/thumbs/reels.svg" alt="" loading="lazy" referrerpolicy="no-referrer" width="640" height="360" /><span class="work-card__play" aria-hidden="true"></span></span>
+              <span class="work-card__body"><span class="pill pill--sm">Reels</span><span class="work-card__title">Short-Form Edit</span><span class="work-card__meta">Pacing · Transitions · SFX</span></span>
+            </a>
+          </li>
+          <li class="work-item reveal" data-category="reels">
+            <a class="work-card" href="https://drive.google.com/file/d/1Lzb8OO56u1Ciref9gEzcDQJ1rHdoARpN/view" target="_blank" rel="noopener" data-embed="https://drive.google.com/file/d/1Lzb8OO56u1Ciref9gEzcDQJ1rHdoARpN/preview" data-title="Reel Edit">
+              <span class="work-card__media"><img src="assets/thumbs/podcast-reel-wide.webp" data-fallback="assets/thumbs/reels.svg" alt="" loading="lazy" referrerpolicy="no-referrer" width="640" height="360" /><span class="work-card__play" aria-hidden="true"></span></span>
+              <span class="work-card__body"><span class="pill pill--sm">Reels</span><span class="work-card__title">Reel Edit</span><span class="work-card__meta">Beat-synced cuts · Captions</span></span>
+            </a>
+          </li>
+          <li class="work-item reveal" data-category="realestate youtube">
+            <a class="work-card" href="https://drive.google.com/file/d/1OVrRXdjWedXx7jqFtvq1vvJUD0uNwbEb/view" target="_blank" rel="noopener" data-embed="https://drive.google.com/file/d/1OVrRXdjWedXx7jqFtvq1vvJUD0uNwbEb/preview" data-title="Is the UAE Property Market Slowing Down?">
+              <span class="work-card__media"><img src="assets/thumbs/uae-market.webp" data-fallback="assets/thumbs/realestate.svg" alt="" loading="lazy" referrerpolicy="no-referrer" width="640" height="360" /><span class="work-card__play" aria-hidden="true"></span></span>
+              <span class="work-card__body"><span class="pill pill--sm">Real Estate</span><span class="work-card__title">Is the UAE Property Market Slowing Down?</span><span class="work-card__meta">Long-form · Matt Graham</span></span>
+            </a>
+          </li>
+          <li class="work-item reveal" data-category="realestate youtube">
+            <a class="work-card" href="https://drive.google.com/file/d/1sHL5lRtnn_exgMEAP-hoAmau04tsQACk/view" target="_blank" rel="noopener" data-embed="https://drive.google.com/file/d/1sHL5lRtnn_exgMEAP-hoAmau04tsQACk/preview" data-title="Dubai Off-Plan">
+              <span class="work-card__media"><img src="assets/thumbs/off-plan-mistake.webp" data-fallback="assets/thumbs/realestate.svg" alt="" loading="lazy" referrerpolicy="no-referrer" width="640" height="360" /><span class="work-card__play" aria-hidden="true"></span></span>
+              <span class="work-card__body"><span class="pill pill--sm">Real Estate</span><span class="work-card__title">Dubai Off-Plan</span><span class="work-card__meta">Long-form · B-roll · Graphics</span></span>
+            </a>
+          </li>
+          <li class="work-item reveal" data-category="realestate youtube">
+            <a class="work-card" href="https://drive.google.com/file/d/1Boi8LYhdGNaOzfwR9_hYHIcfTwsqWr42/view" target="_blank" rel="noopener" data-embed="https://drive.google.com/file/d/1Boi8LYhdGNaOzfwR9_hYHIcfTwsqWr42/preview" data-title="Dubai Metro Line">
+              <span class="work-card__media"><img src="assets/thumbs/dubai-metro.webp" data-fallback="assets/thumbs/realestate.svg" alt="" loading="lazy" referrerpolicy="no-referrer" width="640" height="360" /><span class="work-card__play" aria-hidden="true"></span></span>
+              <span class="work-card__body"><span class="pill pill--sm">Real Estate</span><span class="work-card__title">Dubai Metro Line</span><span class="work-card__meta">Long-form · Maps · Graphics</span></span>
+            </a>
+          </li>
+          <li class="work-item reveal" data-category="realestate">
+            <a class="work-card" href="https://drive.google.com/file/d/1Kd0mFYN4lg3YKUD83-nMn9nRaz_RJRiT/view" target="_blank" rel="noopener" data-embed="https://drive.google.com/file/d/1Kd0mFYN4lg3YKUD83-nMn9nRaz_RJRiT/preview" data-title="Chloe — Property Film">
+              <span class="work-card__media"><img src="assets/thumbs/dubai-residency.webp" data-fallback="assets/thumbs/realestate.svg" alt="" loading="lazy" referrerpolicy="no-referrer" width="640" height="360" /><span class="work-card__play" aria-hidden="true"></span></span>
+              <span class="work-card__body"><span class="pill pill--sm">Real Estate</span><span class="work-card__title">Chloe — Property Film</span><span class="work-card__meta">Smooth pacing · Bright grade</span></span>
+            </a>
+          </li>
+          <li class="work-item reveal" data-category="realestate">
+            <a class="work-card" href="https://drive.google.com/file/d/1xdd-4mfTSrhykJu6DVCuXJJUc8dqW-m8/view" target="_blank" rel="noopener" data-embed="https://drive.google.com/file/d/1xdd-4mfTSrhykJu6DVCuXJJUc8dqW-m8/preview" data-title="Real Estate Feature">
+              <span class="work-card__media"><img src="assets/thumbs/agency-differently.webp" data-fallback="assets/thumbs/realestate.svg" alt="" loading="lazy" referrerpolicy="no-referrer" width="640" height="360" /><span class="work-card__play" aria-hidden="true"></span></span>
+              <span class="work-card__body"><span class="pill pill--sm">Real Estate</span><span class="work-card__title">Real Estate Feature</span><span class="work-card__meta">Story pacing · Cinematic</span></span>
+            </a>
+          </li>
+        </ul>
+        <p class="work-empty" hidden>No videos in this category yet — check back soon.</p>
+      </div>
+    </section>
+
+    <!-- ============ PACKAGES ============
+         EDIT PRICES: change the text inside each <span class="price__amount"> (e.g. "$15").
+         The "Collaboration rules" section was removed on purpose. -->
+    <section class="section" id="packages" data-section>
+      <div class="container">
+        <header class="pricing-head reveal">
+          <span class="pricing-head__echo" aria-hidden="true">PRICE</span>
+          <p class="eyebrow">Packages</p>
+          <h2 class="pricing-head__title text-gradient">PRICE</h2>
+          <p class="pricing-head__tag">Cheap, fast, good — <strong>pick two.</strong> <em>(I usually give all three.)</em></p>
+        </header>
+
+        <ul class="packages" role="list">
+          <li class="card package reveal">
+            <h3 class="package__tag">Basic</h3>
+            <p class="price"><span class="price__amount">$15</span><span class="price__unit">/ video</span></p>
+            <ul class="checklist">
+              <li>Up to 60–90 sec</li>
+              <li>Basic colour</li>
+              <li>Cuts</li>
+              <li>Captions</li>
+              <li><strong>2 revisions</strong></li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block" data-package="Short / Reel">Enquire</a>
+          </li>
+          <li class="card package package--featured reveal">
+            <span class="package__badge">Popular</span>
+            <h3 class="package__tag">Standard</h3>
+            <p class="price"><span class="price__amount">$60</span><span class="price__unit">/ video</span></p>
+            <ul class="checklist">
+              <li>Up to 5–6 min</li>
+              <li>Motion graphics</li>
+              <li>SFX</li>
+              <li>Colour grading</li>
+              <li>Cuts</li>
+              <li>Captions</li>
+              <li><strong>4 revisions</strong></li>
+            </ul>
+            <a href="#contact" class="btn btn--primary btn--block" data-package="YouTube Edit">Enquire</a>
+          </li>
+          <li class="card package reveal">
+            <h3 class="package__tag">Premium</h3>
+            <p class="price"><span class="price__amount">$120</span><span class="price__unit">/ project</span></p>
+            <ul class="checklist">
+              <li>Up to 12–14 min</li>
+              <li>Advanced VFX</li>
+              <li>Sound design</li>
+              <li>4K export</li>
+              <li><strong>Unlimited revisions</strong></li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block" data-package="Cinematic / Motion">Enquire</a>
+          </li>
+        </ul>
+        <p class="pricing-foot reveal">Unlimited revisions within the original brief. Rush delivery and extra formats (e.g. Reel cut-downs) on request.</p>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" data-section>
+      <div class="container contact__grid">
+        <div class="contact__info">
+          <header class="section__head section__head--left reveal">
+            <p class="eyebrow">Contact</p>
+            <h2 class="section__title">Send the raw.<br /><span class="text-gradient">I'll send back the wow.</span></h2>
+            <p class="section__lead">Drop your idea, footage and deadline — I'll come back shortly with a game plan and a quote.</p>
+          </header>
+
+          <ul class="contact-list" role="list">
+            <li class="reveal">
+              <a class="contact-item" href="mailto:sumit2004paramanik@gmail.com">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </span>
+                <span><span class="contact-item__label">Email</span><span class="contact-item__value">sumit2004paramanik@gmail.com</span></span>
+              </a>
+            </li>
+            <li class="reveal">
+              <a class="contact-item" href="tel:+917863966979">
+                <span class="contact-item__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+                </span>
+                <span><span class="contact-item__label">Phone</span><span class="contact-item__value">+91 78639 66979</span></span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="socials reveal" aria-label="Social profiles">
+            <a class="social" href="https://www.instagram.com/c4xh.ae?avpt=YW94OWZsdm5tcGti" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg>
+              Instagram
+            </a>
+            <a class="social" href="https://www.linkedin.com/in/sumit-pramanik-499141390" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+              LinkedIn
+            </a>
+            <!-- VIMEO PLACEHOLDER: replace href="#" with your Vimeo profile URL and remove
+                 the "social--placeholder" class + aria-disabled to activate it. -->
+            <a class="social social--placeholder" href="#" aria-disabled="true" title="Vimeo profile coming soon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 4.5 10c1-.8 1.6-1 2-.4.7 1 1.8 7.4 3.5 7.4 1.8 0 6.5-6 7-9.5.4-2.6-1.7-3.3-4-1.8 1.6-3 6.5-3.6 6 1.2C18.4 12 12.5 19.5 9.5 19.5 6.6 19.5 6 11.5 5 9.6"/></svg>
+              Vimeo <span class="social__soon">soon</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM
+             Sent directly from the page through Web3Forms (see README.md section 5).
+             The access key is public by design; it decides which inbox receives enquiries. -->
+        <form class="card contact-form reveal" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="f0600e0a-6a28-4d02-8c7e-18778a9c8b19" />
+          <h3 class="contact-form__title">Project enquiry</h3>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-type">Project type</label>
+              <select id="f-type" name="project_type">
+                <option>Short / Reel</option>
+                <option>YouTube Edit</option>
+                <option>Cinematic / Motion</option>
+                <option>Real Estate Video</option>
+                <option>Colour Grading</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-deadline">Deadline <span class="optional">(optional)</span></label>
+              <input id="f-deadline" name="deadline" type="text" placeholder="e.g. within 7 days" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-refs">Reference / footage link <span class="optional">(optional)</span></label>
+            <input id="f-refs" name="references" type="url" placeholder="https://" />
+          </div>
+          <div class="field">
+            <label for="f-msg">Project details</label>
+            <textarea id="f-msg" name="message" rows="5" required placeholder="Format, length, number of videos, style…"></textarea>
+          </div>
+          <!-- Honeypot field for spam bots (keep hidden) -->
+          <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn btn--primary btn--block">Send enquiry</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span data-year>2026</span> Sumit Pramanik · Video Editor · Kolkata, India</p>
+      <a href="#home" class="footer__top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ VIDEO MODAL ============ -->
+  <dialog class="modal" aria-labelledby="modal-title">
+    <div class="modal__inner">
+      <div class="modal__head">
+        <h3 class="modal__title" id="modal-title">Preview</h3>
+        <button type="button" class="modal__close" aria-label="Close video">×</button>
+      </div>
+      <div class="modal__player" data-player></div>
+    </div>
+  </dialog>
+
+  <script src="js/main.js?v=15" defer></script>
+</body>
+</html>
